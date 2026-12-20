@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e5">
+<meta name="description" content="A private field notebook for short sound recordings and listening notes.">
+<title>Listening Walk</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{color-scheme:light;--paper:#f8f3e5;--card:#fffcf2;--ink:#213d34;--muted:#4f6254;--line:#c8cebb;--green:#284d3d;--gum:#e0ead6;--rust:#a13e2b;--gold:#e9c279;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.5}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{min-height:44px}button[disabled]{opacity:.58;cursor:not-allowed}[hidden]{display:none!important}a{color:inherit;text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.shell{width:min(100%,52rem);margin:0 auto;padding:calc(1rem + env(safe-area-inset-top)) clamp(.85rem,4vw,1.75rem) calc(1.6rem + env(safe-area-inset-bottom))}
+.hero{padding:clamp(1.25rem,6vw,2.4rem);position:relative;isolation:isolate;overflow:hidden;background:var(--green);color:var(--card);border-radius:1.55rem;margin-bottom:1rem}.hero .waves{position:absolute;width:clamp(10rem,43%,23rem);height:auto;right:-2.4rem;bottom:-1.5rem;z-index:-1;opacity:.67}.eyebrow,.tag,.label{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}.eyebrow{margin:0;color:var(--gold)}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.05;margin:0;letter-spacing:-.02em}h1{font-size:clamp(2.75rem,10vw,5.5rem);margin:.45rem 0 .8rem;max-width:11ch}h2{font-size:clamp(1.65rem,5vw,2.15rem)}h3{font-size:1.2rem}.hero p:last-of-type{max-width:32ch;color:#f1f2de;margin:0}
+.grid{display:grid;gap:1rem}.card{padding:clamp(1rem,4vw,1.5rem);border:1px solid var(--line);border-radius:1.25rem;background:var(--card);box-shadow:0 2px 0 #233e3411}.card>p{margin:.55rem 0 1rem;color:var(--muted)}.tag{color:var(--muted);display:inline-block;margin-bottom:.35rem}
+.mic-panel{padding:.85rem;background:var(--gum);border-radius:.95rem}.record-row{display:flex;gap:.75rem;align-items:center;justify-content:space-between}.btn{background:var(--card);border:1px solid var(--green);color:var(--ink);border-radius:.7rem;font-weight:730;cursor:pointer;padding:.62rem .9rem}.btn:hover:not([disabled]){background:var(--gum)}.btn.primary{color:#fff;background:var(--green);border-color:var(--green)}.btn.primary:hover:not([disabled]){background:#335d48}.btn.record{color:#fff;background:var(--rust);border-color:var(--rust);min-width:8rem}.btn.record:hover:not([disabled]){background:#863520}.recording .btn.record,.btn.record[aria-pressed="true"]{background:#763023}.timer{font-size:1.8rem;font-weight:650;letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.status{min-height:1.4em;margin:.5rem 0 0;color:var(--muted);font-size:.9rem}.audio-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}.audio-tools:has(audio:not([hidden])){margin-top:.7rem}audio{display:block;margin:.45rem 0;width:100%;max-width:100%}.form{display:grid;gap:.9rem;margin-top:1rem}.row{display:grid;gap:.85rem;grid-template-columns:1fr 1fr}.field{display:grid;gap:.3rem;min-width:0}label{font-size:.9rem;font-weight:725}.optional{font-size:.79rem;font-weight:450;color:var(--muted)}input,textarea,select{width:100%;border:1px solid #a8b8a5;border-radius:.6rem;padding:.62rem .65rem;background:#fffdf7;color:var(--ink);min-height:44px;font-size:16px}textarea{min-height:6.2rem;resize:vertical}
+.bookhead{display:flex;align-items:end;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.count{font-size:.8rem;font-weight:750;color:var(--muted);padding:.3rem .6rem;background:var(--gum);border-radius:100px;white-space:nowrap}#entries{display:grid;gap:.75rem;margin:.85rem 0}.entry{padding:.85rem;border:1px solid var(--line);background:#f3f2e6;border-radius:.7rem;overflow-wrap:anywhere}.entry p{margin:.38rem 0;white-space:pre-wrap}.entry-meta{color:var(--muted);font-size:.82rem}.entry-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}.entry-actions button{font-size:.88rem;min-height:44px;padding:.42rem .7rem;border-radius:.55rem;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.empty,.empty-state{color:var(--muted);font-size:.92rem;padding:.8rem;border:1px dashed var(--line);border-radius:.7rem;margin:0}.footer{color:var(--muted);margin-top:1rem;font-size:.85rem}.footer details{margin:.8rem 0;background:#eef0df;border-radius:.75rem;padding:.76rem .9rem}.footer summary{font-weight:730;cursor:pointer;min-height:32px;line-height:32px}.footer p{margin:.55rem 0}.footer-meta{display:flex;justify-content:space-between;gap:1rem}
+@media(min-width:48rem){.grid{grid-template-columns:1fr 1fr;align-items:start}.hero p:last-of-type{max-width:46ch}}
+@media(max-width:370px){.row{grid-template-columns:1fr}.hero .waves{opacity:.45}.record-row{gap:.45rem}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+<p class="eyebrow">A pocket field notebook</p>
+<h1>Listening Walk</h1>
+<p>Find a quiet spot. Stop, listen, then jot down what you notice.</p>
+<svg class="waves" viewBox="0 0 320 230" fill="none" aria-hidden="true"><circle cx="236" cy="64" r="26" fill="#ddbb71"/><path d="M14 161c46-1 61-32 104-24s56 41 98 32 64-42 105-47M11 180c47 3 62-27 103-22s61 40 103 32 64-40 105-45M11 200c47 5 63-24 102-20s65 38 104 31 64-38 105-42" stroke="#a9ba89" stroke-width="2"/><path d="M167 138c-9-17-20-27-33-28 8 11 18 22 33 28Zm0 0c3-23 12-40 27-49-1 20-10 36-27 49Zm-18 18c2-15 8-30 18-44" stroke="#cdd7a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</header>
+<div class="grid">
+<section class="card" aria-labelledby="entry-title">
+<span class="tag">01 / Capture</span>
+<h2 id="entry-title">Make an entry</h2>
+<p>Record a short sound, or save notes on their own.</p>
+<div class="mic-panel">
+<div class="record-row"><button type="button" id="record" class="btn record" aria-describedby="status">Record</button><output id="timer" class="timer" aria-label="Recording duration">00:00</output></div>
+<p id="status" class="status" role="status" aria-live="polite">Ready to listen.</p>
+<div class="audio-tools"><audio id="audio-preview" controls hidden aria-label="Preview unsaved recording"></audio><button type="button" id="discard" class="btn" hidden>Discard recording</button></div>
+</div>
+<form id="form" class="form">
+<div class="field"><label for="place">Place <span class="optional">optional · type it yourself</span></label><input id="place" name="place" type="text" maxlength="120" placeholder="e.g. Creek bend" autocomplete="off"></div>
+<div class="row"><div class="field"><label for="habitat">Habitat <span class="optional">optional</span></label><input id="habitat" name="habitat" type="text" maxlength="80" placeholder="e.g. Wetland"></div><div class="field"><label for="weather">Weather <span class="optional">optional</span></label><input id="weather" name="weather" type="text" maxlength="80" placeholder="e.g. Still, after rain"></div></div>
+<div class="field"><label for="notes">Notes</label><textarea id="notes" name="notes" maxlength="4000" placeholder="Where did the sound come from? Did it repeat?"></textarea></div>
+<button id="save" type="submit" class="btn primary">Save entry</button>
+</form>
+</section>
+<section class="card" aria-labelledby="book-title">
+<span class="tag">02 / Keep</span>
+<div class="bookhead"><h2 id="book-title">Saved entries</h2><span id="count" class="count">0 entries</span></div>
+<div id="entries"><p class="empty">Nothing here yet. Your first entry will turn up here.</p></div>
+<button type="button" id="export" class="btn">Export notebook</button>
+</section>
+</div>
+<footer class="footer">
+<details id="add-app"><summary>Offline &amp; Home Screen</summary><p>Open the app online once before heading out, then test it in Airplane Mode. On iPhone, open in Safari and choose Share → Add to Home Screen.</p><p>Save and export important entries before clearing browser data or moving to another device.</p></details>
+<p>Recordings and notes stay in this browser until you export them. No GPS or automatic species identification.</p>
+<div class="footer-meta"><a href="https://www.frogid.net.au/" target="_blank" rel="noopener noreferrer">FrogID ↗ (separate app)</a><span>v0.1.0</span></div>
+</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
